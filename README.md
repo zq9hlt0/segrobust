@@ -28,8 +28,8 @@ Natural-corruption robustness evaluation for semantic segmentation models.
 ## Install
 
 ```bash
-pip install "segrobust @ git+https://github.com/anishpentyala/segrobust.git"        # core
-pip install "segrobust[fast] @ git+https://github.com/anishpentyala/segrobust.git"  # with numba acceleration for glass_blur
+pip install "segrobust @ git+https://github.com/zq9hlt0/segrobust.git"        # core
+pip install "segrobust[fast] @ git+https://github.com/zq9hlt0/segrobust.git"  # with numba acceleration for glass_blur
 ```
 
 segrobust is not on PyPI yet; install from the repo as above (both forms

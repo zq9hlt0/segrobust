@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "segrobust"
-version = "0.1.1"
+version = "0.1.2"
 description = "Natural-corruption robustness evaluation for segmentation models: deterministic ImageNet-C corruptions, mask-geometry handling, mIoU reporting."
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "Apache-2.0"}
-authors = [{name = "Anish Pentyala"}]
+authors = [{name = "zq9hlt0"}]
 keywords = ["segmentation", "robustness", "corruptions", "imagenet-c", "miou", "evaluation"]
 classifiers = [
     "License :: OSI Approved :: Apache Software License",
@@ -32,7 +32,7 @@ test = ["pytest>=7"]
 segrobust = "segrobust.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/anishpentyala/segrobust"
+Homepage = "https://github.com/zq9hlt0/segrobust"
 
 [tool.setuptools.packages.find]
 where = ["src"]
