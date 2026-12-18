@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Derive identical evaluation draws from equivalent Python and NumPy integer
+  seeds, including large unsigned seeds. Reject invalid seeds before model or
+  progress callbacks.
+- Read the distribution version from the same source as `segrobust.__version__`
+  so installed metadata and runtime agree. The existing version remains 0.1.2.
+
 - Reject report condition lists that omit or invent saved `per_corruption`
   rows before rendering. Valid subsets, display order, empty selections and
   NaN scores keep their existing behavior. This checks row coverage, not
@@ -19,11 +25,9 @@
 
 ### Release plan
 
-- This source change is unreleased. The package and runtime version remain
-  0.1.1, matching the latest recorded release section below. Before a future
-  package release, choose and update both versions together and include this
-  input-compatibility change in its release notes. This change does not create
-  a tag, publish a package, or schedule or authorize a release.
+- Include the masked-array compatibility change in the next release notes.
+  The current source version is 0.1.2; these unreleased changes do not create
+  a tag or publish a package.
 
 - Reject channel-axis and noninteger masks before corruption or evaluation; require exact two-dimensional prediction shape rather than silently scoring extra channels. AI-assisted implementation and tests.
 

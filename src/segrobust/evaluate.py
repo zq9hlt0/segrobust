@@ -27,8 +27,9 @@ def evaluate(model_fn, images, masks, num_classes, corruptions='common',
     corruptions: subset name ('common', 'validation', 'all', a category)
         or an explicit list of corruption names.
     severities: iterable of ints in [1, 5].
-    seed: base seed; the (image index, corruption, severity) triple maps
-        deterministically to one corruption draw, so reruns reproduce.
+    seed: base integer seed (Python or NumPy integer scalar, not a boolean).
+        The (image index, corruption, severity) triple maps deterministically
+        to one corruption draw, so reruns reproduce.
     progress: optional callable(msg: str).
     include_per_class: bool, opt into class-indexed IoU and target pixel counts
         from the same pooled confusion matrices, without extra model calls.
@@ -46,6 +47,14 @@ def evaluate(model_fn, images, masks, num_classes, corruptions='common',
     if type(include_per_class) is not bool:
         raise ValueError("include_per_class must be a boolean")
     num_classes = _class_count(num_classes)
+    try:
+        if isinstance(seed, (bool, np.bool_, np.ndarray)):
+            raise TypeError
+        # Convert before arithmetic: NumPy scalars can overflow or promote
+        # to float while deriving a draw from an otherwise valid integer.
+        seed = operator.index(seed)
+    except TypeError:
+        raise ValueError("seed must be an integer scalar") from None
     images = list(images)
     masks = list(masks)
     if len(images) != len(masks):
