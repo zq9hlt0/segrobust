@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.2 (2026-12-08)
+
+The published 0.1.2 package reports `segrobust.__version__` as `0.1.1`; this is
+corrected in the source.
 
 - Reject report condition lists that omit or invent saved `per_corruption`
   rows before rendering. Valid subsets, display order, empty selections and
@@ -15,14 +18,6 @@
   are also unsupported. This intentionally changes previously accepted input
   behavior. Convert nodata explicitly; for target labels, use an unused
   representable integer fill label with the same ignore_index.
-
-### Release plan
-
-- This source change is unreleased. The package and runtime version remain
-  0.1.1, matching the latest recorded release section below. Before a future
-  package release, choose and update both versions together and include this
-  input-compatibility change in its release notes. This change does not create
-  a tag, publish a package, or schedule or authorize a release.
 
 - Reject channel-axis and noninteger masks before corruption or evaluation; require exact two-dimensional prediction shape rather than silently scoring extra channels.
 
