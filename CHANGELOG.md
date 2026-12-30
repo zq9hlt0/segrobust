@@ -14,8 +14,7 @@
   tables instead of silently discarding invalid-pixel masks. All-false masks
   are also unsupported. This intentionally changes previously accepted input
   behavior. Convert nodata explicitly; for target labels, use an unused
-  representable integer fill label with the same ignore_index. AI-assisted
-  implementation, tests and documentation.
+  representable integer fill label with the same ignore_index.
 
 ### Release plan
 
@@ -25,7 +24,7 @@
   input-compatibility change in its release notes. This change does not create
   a tag, publish a package, or schedule or authorize a release.
 
-- Reject channel-axis and noninteger masks before corruption or evaluation; require exact two-dimensional prediction shape rather than silently scoring extra channels. AI-assisted implementation and tests.
+- Reject channel-axis and noninteger masks before corruption or evaluation; require exact two-dimensional prediction shape rather than silently scoring extra channels.
 
 ## 0.1.1 (2026-10-30)
 
